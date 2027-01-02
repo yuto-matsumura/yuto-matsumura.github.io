@@ -35,6 +35,12 @@ h1:after{content:"";height:1em;width:.065em;margin-left:.22em;display:inline-blo
 .name{font:1.42rem/1.5 var(--mono);letter-spacing:.045em;margin-top:.55rem}
 .school{font-size:clamp(1.15rem,1.65vw,1.48rem);letter-spacing:.04em;line-height:1.72}
 .interest{font-size:1.18rem;margin-top:2.2rem}
+.video{margin-top:2rem;padding-top:1.35rem;border-top:1px dotted var(--green);font-size:1rem}
+.video h2{margin-bottom:.3rem}
+.video a{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1rem;min-height:44px;padding:.35rem 0;line-height:1.6;text-decoration:none;overflow-wrap:anywhere}
+.video a span{color:var(--green);text-decoration:underline;text-underline-offset:.24em}
+.video small{color:var(--muted);font-size:.9rem}
+.video p{margin-top:.35rem;line-height:1.8;text-wrap:pretty}
 footer{margin-top:2.4rem}
 .email{font:1.26rem/1.7 var(--mono);color:var(--green);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;letter-spacing:.01em;overflow-wrap:anywhere}
 h2{font-size:1.25rem;font-weight:500;color:var(--green);margin:0 0 1rem}
@@ -125,6 +131,15 @@ input::placeholder{color:var(--muted)}input:focus-visible,select:focus-visible,s
 <p class="school en">Kagoshima University, Faculty of Engineering<br>Information Science and Biomedical Engineering Program</p>
 <p class="interest ja">人工知能に興味があります。</p>
 <p class="interest en">I'm interested in artificial intelligence.</p>
+<section class="video">
+<h2 class="ja">動画</h2><h2 class="en">Video</h2>
+<a href="https://youtu.be/52phPrsGIOk" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+  <span class="ja">はじめてのGitHub</span><span class="en">Getting started with GitHub</span>
+  <small>17:55 · YouTube ↗</small>
+</a>
+<p class="ja">Webページの見出しを1行だけ変えて、変更前と変更後を見比べます。ブラウザだけで試せるGitHubの入門動画です。</p>
+<p class="en">Change one heading on a web page and compare the two versions on GitHub. You only need a browser to follow along. In Japanese.</p>
+</section>
 </section>
 <section id="notes" class="other" hidden="">
 <h2 class="ja">最近読んでいる本</h2><h2 class="en">Currently reading</h2>
