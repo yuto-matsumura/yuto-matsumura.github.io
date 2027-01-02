@@ -43,17 +43,17 @@ h2{font-size:1.25rem;font-weight:500;color:var(--green);margin:0 0 1rem}
 [lang=ja] .en,[lang=en] .ja,[hidden]{display:none!important}
 html[lang=en] .school{letter-spacing:0;line-height:1.55}
 @media(max-width:680px){
-main{width:86%;margin:2.15rem auto 3.4rem}
+main{width:auto;margin:2.15rem clamp(1rem,6vw,2.5rem) 3.4rem}
 header{padding-bottom:1.15rem;margin-bottom:2rem}
-.mark{width:clamp(6rem,30vw,9rem);align-self:center}.lang{gap:.66rem;font-size:.88rem}
+.mark{width:clamp(6rem,30vw,9rem);align-self:center}.lang{gap:.35rem;font-size:.88rem}
 #theme{font-size:.85rem;gap:.34rem;padding-left:.65rem}
 nav{gap:1.2rem;font-size:.93rem}
 .person{gap:1.1rem;margin-bottom:1.85rem}img{width:clamp(4.8rem,21vw,6.2rem)}
 h1{font-size:clamp(1.7rem,8.2vw,2.6rem)}.name{font-size:clamp(.9rem,4.1vw,1.18rem);letter-spacing:.01em;margin-top:.25rem}
 .school,.interest,.other{font-size:1.03rem}.school{letter-spacing:.01em}.interest{margin-top:1.5rem}
-.email{font-size:clamp(.91rem,4vw,1.15rem)}footer{margin-top:2rem}
+.email{font-size:clamp(1rem,4vw,1.15rem)}footer{margin-top:2rem}
 }
-@media(max-width:385px){.lang{gap:.6rem}#theme span{display:none}.name{letter-spacing:0}h1{letter-spacing:.015em}}
+@media(max-width:385px){#theme span{display:none}.name{letter-spacing:0}h1{letter-spacing:.015em}}
 :is(#anime,#games,#more-games) ul{margin:0;padding:0;list-style:none;font-size:1rem;line-height:1.65}
 :is(#anime,#games,#more-games) li{position:relative;break-inside:avoid;padding:.29rem 0 .29rem 1.05rem;text-wrap:pretty}
 :is(#anime,#games,#more-games) li:before{content:"";background:var(--green);position:absolute;top:.98rem;left:0;width:.30rem;height:.30rem}
@@ -79,7 +79,32 @@ input::placeholder{color:var(--muted)}input:focus-visible,select:focus-visible,s
 .track{display:flex;gap:.2rem 1.2rem;justify-content:space-between;align-items:baseline;padding:.49rem 0}
 .track small{color:var(--muted);font-size:.9rem;text-align:right}
 .track span,.track small{min-width:0}
-@media(max-width:580px){.filterbar{gap:.45rem}.filterbar select{max-width:44%;padding-left:.5rem;padding-right:1.65rem;font-size:.88rem;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%}.track{flex-direction:column;gap:0;line-height:1.5}.track small{text-align:left;font-size:.85rem}}
+/* Keep touch controls easy to tap without changing desktop layout. */
+@media (max-width:680px), (max-width:1024px) and (pointer:coarse){
+  button,nav a,.mark{min-height:44px;min-width:44px}
+  .mark{display:flex;align-items:center}
+  .lang button,nav a{justify-content:center}
+  .email{display:inline-block;max-width:100%;min-height:44px;padding-block:.5rem}
+  #pages{flex-wrap:wrap}
+  #page{min-width:5.5rem}
+}
+@media (max-width:680px){
+  header,.person,.results{flex-wrap:wrap;row-gap:.5rem}
+  header{column-gap:.75rem}
+  .prefs{margin-left:auto}
+  .person>div{min-width:0;overflow-wrap:anywhere}
+  h1,.other .ja>span{white-space:normal}
+  .other .ja>span{display:inline-block;max-width:100%}
+  .school,.other p,h2{text-wrap:pretty;overflow-wrap:anywhere}
+}
+@media (max-width:580px){
+  .filterbar{flex-wrap:wrap;gap:.6rem}
+  .filterbar input{flex:1 1 10rem}
+  .filterbar select{flex:1 0 auto;max-width:100%}
+  .track{flex-direction:column;gap:0;line-height:1.5}
+  .track span,.track small{max-width:100%}
+  .track small{text-align:left}
+}
 </style></head>
 <body>
 <main>
